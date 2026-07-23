@@ -83,6 +83,11 @@ rl_policy:
     policies:
       walk:
         model_path: "policy/walk/walk.onnx"
+        model_io:
+          inputs:
+            - {name: obs, source: observation}
+          outputs:
+            - {name: action, target: action}
         action_scale: 0.25
         infer_decimation: 1
         action_joint_index: [0, 6, 12, 16, 1, 7, 13, 17, 2, 8, 14, 18, 3, 9, 15, 19, 4, 10, 5, 11]
@@ -121,6 +126,11 @@ rl_policy:
       
       run:
         model_path: "policy/run/run.onnx"
+        model_io:
+          inputs:
+            - {name: obs, source: observation}
+          outputs:
+            - {name: actions, target: action}
         action_scale: 0.25
         infer_decimation: 1
         action_joint_index: [0, 6, 12, 16, 1, 7, 13, 17, 2, 8, 14, 18, 3, 9, 15, 19, 4, 10, 5, 11]
