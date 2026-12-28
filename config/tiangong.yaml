@@ -171,16 +171,26 @@ rl_policy:
 # Transport 模块参数
 # ============================================================
 transport:
-  type: "udp"  # 通信类型：udp / shm
-  
-  udp:
-    driver_ip: "10.0.90.6"
-    control_ip: "10.0.91.0"
+  type: "shm"  # shm 仅限单机；udp 和 dds 可用于单机或跨机
+
+  udp:  # UDP 通信专属参数，跨机时填写各进程所在机器的 IP
+    driver_ip: "127.0.0.1"
+    control_ip: "127.0.0.1"
+    hmi_ip: "127.0.0.1"
     state_port: 8800    # driver → control 发送机器人状态数据
     control_port: 8801  # control → driver 发送控制命令
     hmi_port: 8802      # hmi → control 发送键盘命令
+    status_port: 8803   # control → hmi 回传真实 FSM/策略/速度
+    feedback_port: 8804 # driver → hmi 发送关节和 IMU 反馈
 
   shm:  # 共享内存通信专属参数（仅限单机多进程）
-    prefix: "tiangong"  # 共享内存名称前缀（通道：/hmrs_tiangong_state, /hmrs_tiangong_control, /hmrs_tiangong_hmi）
+    prefix: "tiangong"  # 通道：state / control / hmi / status / feedback
     capacity: 4         # 环形缓冲区槽位数
     slot_size: 4096     # 每个槽位大小（字节，需大于最大 packet）
+
+  dds:
+    implementation: "cyclonedds"  # cyclonedds 或 fastdds
+    prefix: "tiangong"            # 各进程使用相同的话题前缀和域编号
+    domain_id: 42
+    interface: "127.0.0.1"        # 跨机时填写本机网卡的 IPv4 地址
+    peers: []                     # 默认自动发现；网络不支持组播时填写对端 IPv4 地址
