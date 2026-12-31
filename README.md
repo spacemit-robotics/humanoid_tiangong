@@ -9,7 +9,7 @@
 支持：
 - FSM 完整仿真流程（driver + control + hmi 三进程）
 - sim2sim 跨机推理（PC 仿真 + K3 板卡 RL 推理）
-- PC 单机仿真
+- 单机仿真（x86_64 PC 或 K3）
 - SHM、UDP 和 DDS 三种进程通信方式
 - 预训练 RL 行走策略
 
@@ -80,6 +80,8 @@ run_tiangong.sh --sim
 ```
 
 在当前终端启动三个核心进程和 TUI，启动后保持 POWER_OFF，按 Ctrl+C 一起退出。只启动核心进程加 `--no-tui`，之后用 `run_hmi_tui_tiangong.sh` 连接，加 `--status` 时输出一行当前状态后退出。日志保存在 SDK 的 `log/humanoid/tiangong_launch_*/`。
+
+单机仿真可在 x86_64 PC 或 K3 上运行。K3 需要在图形桌面会话中启动；没有显示环境时，在 `config/tiangong.yaml` 的 `simulation.mujoco` 下添加 `viewer: false`，不打开仿真窗口。
 
 **FSM 分终端启动**：
 

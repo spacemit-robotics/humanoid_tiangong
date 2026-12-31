@@ -57,7 +57,8 @@ if ! flock -n 9; then
     echo "天工启动脚本已在运行，请连接现有 TUI 或先正常退出。" >&2
     exit 1
 fi
-for PID in $(pgrep -x 'driver_main|driver_runtime|control_main|control_runtime|hmi_runtime' || true); do
+# Process names are cut to 15 characters: control_sim2sim is control_sim2sim_runtime.
+for PID in $(pgrep -x 'driver_main|driver_runtime|control_main|control_runtime|control_sim2sim|hmi_runtime' || true); do
     [[ -r "/proc/$PID/cmdline" ]] || continue
     mapfile -d '' -t PROCESS <"/proc/$PID/cmdline"
     if [[ "${PROCESS[1]:-}" == *humanoid_tiangong/* ]]; then
